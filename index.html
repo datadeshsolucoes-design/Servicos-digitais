@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,17 +9,26 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     
+    <script>
+        // Anti-flash: aplica o tema antes de renderizar
+        (function() {
+            const saved = localStorage.getItem('theme');
+            if (saved) {
+                document.documentElement.setAttribute('data-theme', saved);
+            } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    
     <style>
         /* ============================================================
-           ROOT & RESET - MODO CLARO
+           ROOT & RESET - MODO CLARO (padrão)
            ============================================================ */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        :root {
+        :root,
+        [data-theme="light"] {
             --bg: #f5f7fb;
             --surface: #ffffff;
             --surface-hover: #f1f4f9;
@@ -36,6 +45,83 @@
             --radius-lg: 24px;
             --radius-xl: 32px;
             --container: 1200px;
+            --navbar-bg: rgba(255, 255, 255, 0.92);
+            --navbar-bg-scrolled: rgba(255, 255, 255, 0.98);
+            --particle-color-1: 15, 118, 110;
+            --particle-color-2: 124, 58, 237;
+            --particle-color-3: 245, 158, 11;
+            --particle-color-4: 14, 165, 233;
+            --particle-color-5: 236, 72, 153;
+        }
+
+        /* ============================================================
+           MODO ESCURO
+           ============================================================ */
+        [data-theme="dark"] {
+            --bg: #0a0f1a;
+            --surface: #151c2c;
+            --surface-hover: #1d2639;
+            --text: #f1f5f9;
+            --text-light: #94a3b8;
+            --border: #2a3448;
+            --primary: #2dd4bf;
+            --primary-dark: #0f766e;
+            --secondary: #a78bfa;
+            --accent: #fbbf24;
+            --shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            --shadow-glow: 0 0 60px rgba(45, 212, 191, 0.15);
+            --navbar-bg: rgba(10, 15, 26, 0.85);
+            --navbar-bg-scrolled: rgba(10, 15, 26, 0.98);
+        }
+
+        [data-theme="dark"] .hero::before {
+            background: radial-gradient(circle, rgba(45, 212, 191, 0.08), transparent 70%);
+        }
+        [data-theme="dark"] .hero::after {
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.08), transparent 70%);
+        }
+        [data-theme="dark"] .section-alt {
+            background: rgba(21, 28, 44, 0.5);
+        }
+        [data-theme="dark"] .footer {
+            background: #0d1420;
+        }
+        [data-theme="dark"] .trust-box {
+            background: rgba(21, 28, 44, 0.8);
+        }
+        [data-theme="dark"] .modal-form-content {
+            background: var(--surface);
+        }
+        [data-theme="dark"] .form-group input,
+        [data-theme="dark"] .form-group select,
+        [data-theme="dark"] .form-group textarea {
+            background: #0a0f1a;
+        }
+        [data-theme="dark"] .form-group select option {
+            background: var(--surface);
+            color: var(--text);
+        }
+        [data-theme="dark"] .nav-icon-link {
+            background: var(--surface);
+        }
+        [data-theme="dark"] .hero-tag {
+            background: var(--surface);
+        }
+        [data-theme="dark"] .btn-secondary {
+            background: var(--surface);
+            color: var(--text);
+        }
+        [data-theme="dark"] .btn-secondary:hover {
+            background: var(--surface-hover);
+        }
+
+        /* Transição suave ao trocar tema */
+        body, .navbar, .footer, .trust-box, .service-card, .project-card,
+        .catalog-card, .catalog-demo, .clinic-wrap, .testimonial-card,
+        .hero-tag, .pill, .btn-secondary, .nav-icon-link, .form-group input,
+        .form-group select, .form-group textarea, .modal-form-content,
+        .ebook-card, .ebook-info {
+            transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
         }
 
         html { scroll-behavior: smooth; }
@@ -57,20 +143,15 @@
             margin-inline: auto;
         }
 
-        /* ============================================================
-           ANIMAÇÕES
-           ============================================================ */
         @keyframes fadeInUp {
             from { opacity: 0; transform: translateY(40px) scale(0.96); }
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
-
         @keyframes float3d {
             0%, 100% { transform: translateY(0) rotateX(0deg) rotateY(0deg); }
             25% { transform: translateY(-10px) rotateX(2deg) rotateY(2deg); }
             75% { transform: translateY(10px) rotateX(-2deg) rotateY(-2deg); }
         }
-
         @keyframes glowPulse {
             0%, 100% { box-shadow: 0 0 40px rgba(15, 118, 110, 0.04); }
             50% { box-shadow: 0 0 80px rgba(15, 118, 110, 0.10); }
@@ -81,54 +162,72 @@
             transform: translateY(30px);
             transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
         }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
 
         .reveal-tilt {
             opacity: 0;
             transform: perspective(800px) rotateX(-10deg) rotateY(10deg) translateY(30px);
             transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
         }
+        .reveal-tilt.active { opacity: 1; transform: perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0); }
 
-        .reveal-tilt.active {
-            opacity: 1;
-            transform: perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0);
-        }
-
-        /* ============================================================
-           PARTICLES
-           ============================================================ */
         #particles-canvas {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
             z-index: 0;
             pointer-events: none;
         }
 
         /* ============================================================
-           HEADER
+           THEME TOGGLE
+           ============================================================ */
+        .theme-toggle {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-light);
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .theme-toggle:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px) rotate(15deg);
+        }
+        .theme-toggle .fa-sun,
+        .theme-toggle .fa-moon {
+            position: absolute;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+        .theme-toggle .fa-sun { opacity: 1; transform: rotate(0deg); }
+        .theme-toggle .fa-moon { opacity: 0; transform: rotate(-90deg); }
+        [data-theme="dark"] .theme-toggle .fa-sun { opacity: 0; transform: rotate(90deg); }
+        [data-theme="dark"] .theme-toggle .fa-moon { opacity: 1; transform: rotate(0deg); }
+
+        /* ============================================================
+           NAVBAR
            ============================================================ */
         .navbar {
             position: sticky;
             top: 0;
             z-index: 1000;
-            background: rgba(255, 255, 255, 0.92);
+            background: var(--navbar-bg);
             backdrop-filter: blur(20px) saturate(180%);
             border-bottom: 1px solid var(--border);
             transition: all 0.3s ease;
         }
-
         .navbar.scrolled {
-            background: rgba(255, 255, 255, 0.98);
+            background: var(--navbar-bg-scrolled);
             box-shadow: 0 4px 40px rgba(0, 0, 0, 0.06);
         }
-
         .nav-wrap {
             min-height: 76px;
             display: flex;
@@ -136,17 +235,14 @@
             justify-content: space-between;
             gap: 20px;
         }
-
         .brand {
             display: flex;
             align-items: center;
             gap: 14px;
             text-decoration: none;
         }
-
         .brand-mark {
-            width: 44px;
-            height: 44px;
+            width: 44px; height: 44px;
             border-radius: 14px;
             overflow: hidden;
             flex-shrink: 0;
@@ -160,10 +256,8 @@
             font-weight: 900;
             font-size: 18px;
         }
-
         .brand-mark img { width: 100%; height: 100%; object-fit: cover; }
         .brand-mark:hover { transform: rotate(-8deg) scale(1.05); }
-
         .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
         .brand-text strong { font-size: 1rem; color: var(--text); letter-spacing: -0.02em; }
         .brand-text span { font-size: 0.7rem; color: var(--text-light); font-weight: 500; }
@@ -171,10 +265,9 @@
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 28px;
+            gap: 24px;
             list-style: none;
         }
-
         .nav-links a {
             color: var(--text-light);
             font-size: 0.85rem;
@@ -183,24 +276,29 @@
             position: relative;
             transition: color 0.3s ease;
         }
-
         .nav-links a::after {
             content: '';
             position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 0;
-            height: 2px;
+            bottom: -4px; left: 0;
+            width: 0; height: 2px;
             background: linear-gradient(90deg, var(--primary), var(--secondary));
             transition: width 0.3s ease;
         }
-
         .nav-links a:hover { color: var(--text); }
         .nav-links a:hover::after { width: 100%; }
         .nav-links a.active { color: var(--primary); }
         .nav-links a.active::after { width: 100%; }
 
-        .nav-actions { display: flex; align-items: center; gap: 12px; }
+        .nav-links a.ebooks-link {
+            color: var(--secondary);
+            position: relative;
+        }
+        .nav-links a.ebooks-link::before {
+            content: '✨';
+            margin-right: 4px;
+        }
+
+        .nav-actions { display: flex; align-items: center; gap: 10px; }
 
         .btn {
             display: inline-flex;
@@ -209,7 +307,7 @@
             gap: 10px;
             border: none;
             border-radius: 50px;
-            padding: 12px 24px;
+            padding: 12px 22px;
             font-size: 0.9rem;
             font-weight: 700;
             transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
@@ -219,46 +317,47 @@
             position: relative;
             overflow: hidden;
         }
-
         .btn-primary {
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: white;
             box-shadow: 0 4px 24px rgba(15, 118, 110, 0.15);
         }
-
         .btn-primary:hover {
             transform: translateY(-3px) scale(1.02);
             box-shadow: 0 12px 40px rgba(15, 118, 110, 0.25);
         }
-
         .btn-secondary {
             background: var(--surface);
             color: var(--text);
             border: 1px solid var(--border);
         }
-
         .btn-secondary:hover {
             background: var(--surface-hover);
             transform: translateY(-3px);
             border-color: var(--primary);
         }
-
         .btn-catalogo {
             background: linear-gradient(135deg, var(--secondary), #6d28d9);
             color: white;
             box-shadow: 0 4px 24px rgba(124, 58, 237, 0.15);
         }
-
         .btn-catalogo:hover {
             transform: translateY(-3px) scale(1.02);
             box-shadow: 0 12px 40px rgba(124, 58, 237, 0.25);
         }
-
+        .btn-ebooks {
+            background: linear-gradient(135deg, var(--accent), #d97706);
+            color: white;
+            box-shadow: 0 4px 24px rgba(245, 158, 11, 0.2);
+        }
+        .btn-ebooks:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 40px rgba(245, 158, 11, 0.3);
+        }
         .btn-glow { animation: glowPulse 3s ease-in-out infinite; }
 
         .nav-icon-link {
-            width: 42px;
-            height: 42px;
+            width: 42px; height: 42px;
             border-radius: 50%;
             display: grid;
             place-items: center;
@@ -268,17 +367,14 @@
             transition: all 0.3s ease;
             text-decoration: none;
         }
-
         .nav-icon-link:hover {
             border-color: var(--primary);
             color: var(--primary);
             transform: translateY(-2px);
         }
-
         .menu-toggle {
             display: none;
-            width: 44px;
-            height: 44px;
+            width: 44px; height: 44px;
             border-radius: 12px;
             border: 1px solid var(--border);
             background: var(--surface);
@@ -286,16 +382,13 @@
             font-size: 18px;
             cursor: pointer;
         }
-
         .nav-mobile {
             display: none;
             padding: 16px 0 20px;
             flex-direction: column;
             gap: 8px;
         }
-
         .nav-mobile.active { display: flex; }
-
         .nav-mobile a {
             padding: 14px 16px;
             border-radius: 12px;
@@ -305,8 +398,10 @@
             font-weight: 600;
             text-decoration: none;
             transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
-
         .nav-mobile a:hover {
             background: var(--surface-hover);
             color: var(--text);
@@ -322,33 +417,26 @@
             overflow: hidden;
             background: var(--bg);
         }
-
         .hero::before {
             content: '';
             position: absolute;
-            top: -30%;
-            right: -10%;
-            width: 700px;
-            height: 700px;
+            top: -30%; right: -10%;
+            width: 700px; height: 700px;
             background: radial-gradient(circle, rgba(15, 118, 110, 0.04), transparent 70%);
             border-radius: 50%;
             pointer-events: none;
             animation: glowPulse 6s ease-in-out infinite;
         }
-
         .hero::after {
             content: '';
             position: absolute;
-            bottom: -20%;
-            left: -10%;
-            width: 600px;
-            height: 600px;
+            bottom: -20%; left: -10%;
+            width: 600px; height: 600px;
             background: radial-gradient(circle, rgba(124, 58, 237, 0.04), transparent 70%);
             border-radius: 50%;
             pointer-events: none;
             animation: glowPulse 8s ease-in-out infinite reverse;
         }
-
         .hero-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -357,7 +445,6 @@
             position: relative;
             z-index: 2;
         }
-
         .hero-content h1 {
             font-size: clamp(2.5rem, 4.5vw, 4.5rem);
             font-weight: 900;
@@ -366,21 +453,18 @@
             margin-bottom: 0.5rem;
             color: var(--text);
         }
-
         .hero-content h1 .highlight {
             background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-
         .hero-content .subtitle {
             font-size: 1.2rem;
             color: var(--text-light);
             font-weight: 400;
             margin-bottom: 1rem;
         }
-
         .hero-content .bio {
             color: var(--text-light);
             font-size: 1.05rem;
@@ -388,14 +472,12 @@
             line-height: 1.8;
             margin-bottom: 1.8rem;
         }
-
         .hero-tags {
             display: flex;
             flex-wrap: wrap;
             gap: 0.6rem;
             margin-bottom: 2rem;
         }
-
         .hero-tag {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -406,27 +488,19 @@
             color: var(--text-light);
             transition: all 0.3s ease;
         }
-
         .hero-tag:hover {
             border-color: var(--primary);
             transform: translateY(-2px);
             box-shadow: 0 8px 24px rgba(15, 118, 110, 0.05);
         }
-
         .hero-tag i { color: var(--primary); margin-right: 0.3rem; }
-
         .hero-actions {
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
             margin-bottom: 2.5rem;
         }
-
-        .hero-stats {
-            display: flex;
-            gap: 3rem;
-        }
-
+        .hero-stats { display: flex; gap: 3rem; }
         .hero-stats .stat h3 {
             font-size: 2.2rem;
             font-weight: 800;
@@ -435,16 +509,13 @@
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-
         .hero-stats .stat p {
             font-size: 0.85rem;
             color: var(--text-light);
             font-weight: 500;
         }
-
         .hero-avatar {
-            width: 340px;
-            height: 340px;
+            width: 340px; height: 340px;
             border-radius: 50%;
             overflow: hidden;
             border: 3px solid rgba(15, 118, 110, 0.15);
@@ -456,9 +527,7 @@
             perspective: 800px;
             transition: transform 0.6s ease;
         }
-
         .hero-avatar:hover { transform: rotateY(5deg) rotateX(5deg) scale(1.02); }
-
         .hero-avatar::after {
             content: '';
             position: absolute;
@@ -469,7 +538,6 @@
             opacity: 0.15;
             animation: glowPulse 4s ease-in-out infinite;
         }
-
         .hero-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
         /* ============================================================
@@ -480,7 +548,6 @@
             position: relative;
             z-index: 5;
         }
-
         .trust-box {
             background: rgba(255, 255, 255, 0.8);
             backdrop-filter: blur(20px);
@@ -492,16 +559,9 @@
             gap: 20px;
             box-shadow: var(--shadow);
         }
-
-        .trust-item {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-
+        .trust-item { display: flex; align-items: center; gap: 16px; }
         .trust-item i {
-            width: 48px;
-            height: 48px;
+            width: 48px; height: 48px;
             border-radius: 14px;
             background: rgba(15, 118, 110, 0.08);
             color: var(--primary);
@@ -510,7 +570,6 @@
             font-size: 18px;
             flex-shrink: 0;
         }
-
         .trust-item div strong { display: block; font-size: 0.95rem; color: var(--text); }
         .trust-item div span { font-size: 0.8rem; color: var(--text-light); }
 
@@ -519,13 +578,11 @@
            ============================================================ */
         .section { padding: 90px 0; position: relative; }
         .section-alt { background: rgba(255, 255, 255, 0.5); }
-
         .section-header {
             max-width: 760px;
             margin: 0 auto 52px;
             text-align: center;
         }
-
         .section-kicker {
             display: inline-flex;
             align-items: center;
@@ -541,7 +598,6 @@
             letter-spacing: 0.08em;
             margin-bottom: 16px;
         }
-
         .section-title {
             font-size: clamp(2rem, 3vw, 3rem);
             font-weight: 800;
@@ -550,14 +606,12 @@
             margin-bottom: 16px;
             color: var(--text);
         }
-
         .section-title span {
             background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-
         .section-subtitle {
             font-size: 1.05rem;
             color: var(--text-light);
@@ -574,7 +628,6 @@
             gap: 48px;
             align-items: center;
         }
-
         .about-photo-card {
             border-radius: var(--radius-xl);
             overflow: hidden;
@@ -584,15 +637,12 @@
             transform-style: preserve-3d;
             perspective: 600px;
         }
-
         .about-photo-card:hover {
             transform: rotateX(2deg) rotateY(2deg);
             border-color: var(--primary);
             box-shadow: var(--shadow-glow);
         }
-
         .about-photo-card img { width: 100%; height: auto; display: block; }
-
         .about-copy h2 {
             font-size: 2.2rem;
             font-weight: 800;
@@ -600,27 +650,19 @@
             margin-bottom: 0.5rem;
             color: var(--text);
         }
-
         .about-copy h2 span {
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-
         .about-copy p {
             color: var(--text-light);
             font-size: 1.05rem;
             line-height: 1.8;
             margin-bottom: 1.5rem;
         }
-
-        .about-list {
-            display: grid;
-            gap: 10px;
-            margin-bottom: 1.5rem;
-        }
-
+        .about-list { display: grid; gap: 10px; margin-bottom: 1.5rem; }
         .about-list li {
             list-style: none;
             display: flex;
@@ -628,10 +670,8 @@
             align-items: flex-start;
             color: var(--text-light);
         }
-
         .about-list i {
-            width: 24px;
-            height: 24px;
+            width: 24px; height: 24px;
             border-radius: 50%;
             background: rgba(15, 118, 110, 0.08);
             color: var(--primary);
@@ -641,9 +681,7 @@
             margin-top: 2px;
             flex-shrink: 0;
         }
-
         .contact-pills { display: flex; flex-wrap: wrap; gap: 10px; }
-
         .pill {
             display: inline-flex;
             align-items: center;
@@ -657,7 +695,6 @@
             transition: all 0.3s ease;
             font-size: 0.9rem;
         }
-
         .pill:hover {
             border-color: var(--primary);
             color: var(--primary);
@@ -672,7 +709,6 @@
             grid-template-columns: repeat(4, 1fr);
             gap: 24px;
         }
-
         .service-card {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -684,16 +720,13 @@
             text-align: center;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
         }
-
         .service-card:hover {
             transform: translateY(-10px) rotateX(2deg) rotateY(2deg);
             border-color: var(--primary);
             box-shadow: var(--shadow-glow);
         }
-
         .service-icon {
-            width: 64px;
-            height: 64px;
+            width: 64px; height: 64px;
             border-radius: 18px;
             display: grid;
             place-items: center;
@@ -703,15 +736,198 @@
             font-size: 26px;
             transition: all 0.4s ease;
         }
-
         .service-card:hover .service-icon {
             transform: scale(1.1) rotate(-6deg);
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             color: white;
         }
-
         .service-card h3 { font-size: 1.15rem; font-weight: 700; color: var(--text); margin-bottom: 8px; }
         .service-card p { color: var(--text-light); font-size: 0.9rem; line-height: 1.7; }
+
+        /* ============================================================
+           E-BOOKS EM DESTAQUE
+           ============================================================ */
+        .ebooks-featured-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        .ebook-feature-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+        }
+        .ebook-feature-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-glow);
+        }
+        .ebook-feature-cover {
+            aspect-ratio: 16/10;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .ebook-feature-cover::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.3) 100%);
+            pointer-events: none;
+        }
+        .ef-cover-1 { background: linear-gradient(135deg, #0a0a0a 0%, #1a2332 50%, #7c3aed 100%); }
+        .ef-cover-2 { background: linear-gradient(135deg, #7c3aed 0%, #f59e0b 100%); }
+        .ef-cover-3 { background: linear-gradient(135deg, #0f766e 0%, #7c3aed 100%); }
+        .ef-cover-4 { background: linear-gradient(135deg, #f59e0b 0%, #0f766e 100%); }
+        .ef-cover-5 { background: linear-gradient(135deg, #0f766e 0%, #7c3aed 50%, #f59e0b 100%); background-size: 200% 200%; animation: gradientShift 6s ease infinite; }
+        .ef-cover-6 { background: linear-gradient(135deg, #1a2332 0%, #0f766e 100%); }
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        .ef-cover-top {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+        .ef-cover-top img {
+            width: 18px; height: 18px;
+            border-radius: 5px;
+            object-fit: cover;
+        }
+        .ef-cover-badge {
+            position: absolute;
+            top: 12px; right: 12px;
+            background: rgba(255,255,255,0.25);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.4);
+            padding: 3px 10px;
+            border-radius: 50px;
+            font-size: 0.6rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+        }
+        .ef-cover-title {
+            position: relative;
+            z-index: 2;
+            font-size: 1.15rem;
+            font-weight: 900;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            margin-top: auto;
+        }
+        .ef-cover-title small {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 500;
+            opacity: 0.85;
+            margin-top: 4px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        .ebook-feature-info {
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+        .ebook-feature-cat {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--primary);
+            background: rgba(15, 118, 110, 0.06);
+            padding: 4px 10px;
+            border-radius: 50px;
+            align-self: flex-start;
+        }
+        .ebook-feature-info h3 {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1.3;
+        }
+        .ebook-feature-info p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .ebook-feature-price {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-top: auto;
+            padding-top: 8px;
+        }
+        .ef-price-old {
+            font-size: 0.78rem;
+            color: var(--text-light);
+            text-decoration: line-through;
+        }
+        .ef-price-new {
+            font-size: 1.25rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .ebooks-cta {
+            text-align: center;
+            padding: 32px;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.06), rgba(124, 58, 237, 0.06));
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+        }
+        .ebooks-cta h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+        .ebooks-cta p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            max-width: 540px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .ebooks-cta .btn-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
 
         /* ============================================================
            PROJETOS
@@ -721,7 +937,6 @@
             grid-template-columns: repeat(3, 1fr);
             gap: 24px;
         }
-
         .project-card {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -732,27 +947,22 @@
             perspective: 600px;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
         }
-
         .project-card:hover {
             transform: translateY(-10px) rotateX(2deg) rotateY(2deg);
             border-color: var(--primary);
             box-shadow: var(--shadow-glow);
         }
-
         .project-media {
             aspect-ratio: 16/10;
             overflow: hidden;
             background: rgba(0, 0, 0, 0.02);
             position: relative;
         }
-
         .project-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
         .project-card:hover .project-media img { transform: scale(1.05); }
-
         .project-content { padding: 24px; }
         .project-content h3 { font-size: 1.1rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
         .project-content p { color: var(--text-light); font-size: 0.9rem; margin-bottom: 10px; }
-
         .project-content .project-link {
             display: inline-flex;
             align-items: center;
@@ -763,11 +973,8 @@
             text-decoration: none;
             transition: all 0.3s ease;
         }
-
         .project-content .project-link:hover { color: var(--accent); transform: translateX(4px); }
-
         .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-
         .project-tags span {
             background: rgba(15, 118, 110, 0.06);
             border: 1px solid rgba(15, 118, 110, 0.08);
@@ -787,7 +994,6 @@
             gap: 32px;
             align-items: center;
         }
-
         .catalog-card {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -796,14 +1002,12 @@
             transition: all 0.4s ease;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
         }
-
         .catalog-card:hover { border-color: var(--primary); box-shadow: var(--shadow-glow); }
         .catalog-card h3 { font-size: 1.3rem; font-weight: 700; color: var(--text); margin-bottom: 8px; }
         .catalog-card p { color: var(--text-light); font-size: 0.95rem; line-height: 1.7; }
         .catalog-card ul { list-style: none; display: grid; gap: 10px; margin-top: 16px; }
         .catalog-card ul li { display: flex; align-items: center; gap: 10px; color: var(--text-light); }
         .catalog-card ul li i { color: var(--primary); font-size: 14px; }
-
         .catalog-demo {
             background: linear-gradient(135deg, rgba(15, 118, 110, 0.04), rgba(124, 58, 237, 0.04));
             border: 1px solid var(--border);
@@ -812,7 +1016,6 @@
             text-align: center;
             transition: all 0.4s ease;
         }
-
         .catalog-demo:hover { border-color: var(--primary); box-shadow: var(--shadow-glow); }
         .catalog-demo h3 { font-size: 1.3rem; font-weight: 700; color: var(--text); margin-bottom: 8px; }
         .catalog-demo p { color: var(--text-light); font-size: 0.95rem; line-height: 1.7; margin-bottom: 16px; }
@@ -830,26 +1033,21 @@
             grid-template-columns: 1fr 1fr;
             transition: all 0.4s ease;
         }
-
         .clinic-wrap:hover { border-color: var(--primary); box-shadow: var(--shadow-glow); }
         .clinic-visual { padding: 48px 40px; display: flex; flex-direction: column; justify-content: center; }
-
         .clinic-visual h3 {
             font-size: 1.8rem;
             font-weight: 800;
             color: var(--text);
             line-height: 1.2;
         }
-
         .clinic-visual h3 span {
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-
         .clinic-visual p { color: var(--text-light); font-size: 1.05rem; margin-top: 8px; line-height: 1.8; }
-
         .clinic-pricing {
             padding: 48px 40px;
             display: flex;
@@ -858,7 +1056,9 @@
             background: rgba(255, 255, 255, 0.4);
             border-left: 1px solid var(--border);
         }
-
+        [data-theme="dark"] .clinic-pricing {
+            background: rgba(21, 28, 44, 0.4);
+        }
         .clinic-pricing h3 { font-size: 1.3rem; font-weight: 700; color: var(--text); }
         .clinic-pricing p { color: var(--text-light); margin-bottom: 8px; }
         .clinic-pricing .btn-group { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
@@ -871,7 +1071,6 @@
             grid-template-columns: repeat(3, 1fr);
             gap: 24px;
         }
-
         .testimonial-card {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -880,13 +1079,11 @@
             transition: all 0.4s ease;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
         }
-
         .testimonial-card:hover {
             border-color: var(--primary);
             transform: translateY(-6px);
             box-shadow: var(--shadow-glow);
         }
-
         .testimonial-card .quote { font-size: 2rem; color: var(--primary); opacity: 0.3; margin-bottom: 8px; }
         .testimonial-card p { color: var(--text-light); font-style: italic; line-height: 1.7; margin-bottom: 12px; }
         .testimonial-card strong { color: var(--text); font-weight: 700; }
@@ -902,24 +1099,20 @@
             padding: 80px 0;
             text-align: center;
         }
-
         .cta h2 { font-size: 2.4rem; font-weight: 800; color: var(--text); margin-bottom: 16px; }
-
         .cta h2 span {
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-
         .cta p { color: var(--text-light); font-size: 1.1rem; max-width: 560px; margin: 0 auto 2rem; }
         .cta .btn-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 
         /* ============================================================
            FOOTER
            ============================================================ */
-        .footer { background: white; border-top: 1px solid var(--border); padding: 48px 0 28px; }
-
+        .footer { background: var(--surface); border-top: 1px solid var(--border); padding: 48px 0 28px; }
         .footer-top {
             display: grid;
             grid-template-columns: 1.2fr 0.8fr 0.8fr;
@@ -927,17 +1120,14 @@
             padding-bottom: 32px;
             border-bottom: 1px solid var(--border);
         }
-
         .footer-brand h4 { font-size: 1.2rem; font-weight: 800; color: var(--text); }
         .footer-brand p { color: var(--text-light); font-size: 0.9rem; margin-top: 8px; }
-
         .footer-links h4, .footer-contact h4 {
             font-size: 0.9rem;
             font-weight: 700;
             color: var(--text);
             margin-bottom: 16px;
         }
-
         .footer-links a, .footer-contact a {
             display: block;
             color: var(--text-light);
@@ -946,16 +1136,12 @@
             padding: 4px 0;
             transition: color 0.3s ease;
         }
-
         .footer-links a:hover, .footer-contact a:hover { color: var(--primary); }
         .footer-contact a i { width: 24px; margin-right: 8px; }
-
         .footer-bottom { text-align: center; padding-top: 28px; color: var(--text-light); font-size: 0.85rem; }
         .footer-social { display: flex; gap: 12px; justify-content: center; margin-bottom: 16px; }
-
         .footer-social a {
-            width: 44px;
-            height: 44px;
+            width: 44px; height: 44px;
             border-radius: 50%;
             background: var(--bg);
             border: 1px solid var(--border);
@@ -965,18 +1151,15 @@
             text-decoration: none;
             transition: all 0.3s ease;
         }
-
         .footer-social a:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-4px); }
 
         /* ============================================================
-           WHATSAPP FLOAT
+           FLOATS
            ============================================================ */
         .whatsapp-float {
             position: fixed;
-            right: 24px;
-            bottom: 24px;
-            width: 60px;
-            height: 60px;
+            right: 24px; bottom: 24px;
+            width: 60px; height: 60px;
             border-radius: 50%;
             display: grid;
             place-items: center;
@@ -989,18 +1172,12 @@
             transition: all 0.3s ease;
             animation: glowPulse 3s ease-in-out infinite;
         }
-
         .whatsapp-float:hover { transform: scale(1.1) translateY(-4px); }
 
-        /* ============================================================
-           BOTÃO FORMULÁRIO FLOAT
-           ============================================================ */
         .form-float {
             position: fixed;
-            right: 24px;
-            bottom: 100px;
-            width: 56px;
-            height: 56px;
+            right: 24px; bottom: 100px;
+            width: 56px; height: 56px;
             border-radius: 50%;
             display: grid;
             place-items: center;
@@ -1013,7 +1190,6 @@
             border: none;
             transition: all 0.3s ease;
         }
-
         .form-float:hover { transform: scale(1.1) translateY(-4px); }
 
         /* ============================================================
@@ -1022,21 +1198,17 @@
         .modal-form {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
             background: rgba(0, 0, 0, 0.6);
             backdrop-filter: blur(12px);
             justify-content: center;
             align-items: center;
             z-index: 2000;
         }
-
         .modal-form.active { display: flex; }
-
         .modal-form-content {
-            background: white;
+            background: var(--surface);
             border: 1px solid var(--border);
             border-radius: var(--radius-xl);
             padding: 40px;
@@ -1047,14 +1219,11 @@
             position: relative;
             box-shadow: 0 32px 80px rgba(0, 0, 0, 0.2);
         }
-
         .modal-form-content h2 { font-size: 1.8rem; font-weight: 800; color: var(--text); margin-bottom: 8px; }
         .modal-form-content p { color: var(--text-light); margin-bottom: 24px; }
-
         .close-modal {
             position: absolute;
-            top: 16px;
-            right: 20px;
+            top: 16px; right: 20px;
             background: none;
             border: none;
             font-size: 28px;
@@ -1062,11 +1231,8 @@
             cursor: pointer;
             transition: color 0.3s ease;
         }
-
         .close-modal:hover { color: var(--text); }
-
         .form-group { margin-bottom: 18px; }
-
         .form-group label {
             display: block;
             font-weight: 600;
@@ -1074,7 +1240,6 @@
             color: var(--text-light);
             font-size: 0.9rem;
         }
-
         .form-group input,
         .form-group select,
         .form-group textarea {
@@ -1089,19 +1254,16 @@
             transition: all 0.3s ease;
             outline: none;
         }
-
         .form-group input:focus,
         .form-group select:focus,
         .form-group textarea:focus {
             border-color: var(--primary);
             box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.08);
         }
-
         .form-group input::placeholder,
         .form-group textarea::placeholder { color: var(--text-light); opacity: 0.5; }
-        .form-group select option { background: white; color: var(--text); }
+        .form-group select option { background: var(--surface); color: var(--text); }
         .form-group textarea { resize: vertical; min-height: 80px; }
-
         .btn-submit {
             width: 100%;
             background: linear-gradient(135deg, var(--primary), var(--secondary));
@@ -1114,7 +1276,6 @@
             cursor: pointer;
             transition: all 0.3s ease;
         }
-
         .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(15, 118, 110, 0.2); }
 
         /* ============================================================
@@ -1122,12 +1283,11 @@
            ============================================================ */
         @media (max-width: 1100px) {
             .hero-grid, .about-grid, .catalog-grid, .clinic-wrap { grid-template-columns: 1fr; }
-            .services-grid, .projects-grid, .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+            .services-grid, .projects-grid, .testimonials-grid, .ebooks-featured-grid { grid-template-columns: repeat(2, 1fr); }
             .trust-box { grid-template-columns: repeat(2, 1fr); }
             .footer-top { grid-template-columns: 1fr 1fr; }
             .clinic-pricing { border-left: none; border-top: 1px solid var(--border); }
         }
-
         @media (max-width: 860px) {
             .nav-links, .nav-actions .desktop-only { display: none; }
             .menu-toggle { display: grid; place-items: center; }
@@ -1135,9 +1295,8 @@
             .hero-stats { gap: 1.5rem; }
             .hero-stats .stat h3 { font-size: 1.6rem; }
         }
-
         @media (max-width: 640px) {
-            .services-grid, .projects-grid, .testimonials-grid { grid-template-columns: 1fr; }
+            .services-grid, .projects-grid, .testimonials-grid, .ebooks-featured-grid { grid-template-columns: 1fr; }
             .trust-box { grid-template-columns: 1fr; }
             .footer-top { grid-template-columns: 1fr; }
             .hero-avatar { width: 200px; height: 200px; }
@@ -1148,15 +1307,15 @@
             .modal-form-content { padding: 28px 20px; }
             .trust-box { padding: 18px 20px; }
             .catalog-demo { padding: 24px 20px; }
+            .ebooks-cta { padding: 24px 20px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- PARTICLES CANVAS -->
     <canvas id="particles-canvas"></canvas>
 
-    <!-- HEADER -->
+    <!-- ===================== NAVBAR ===================== -->
     <header class="navbar" id="navbar">
         <div class="container">
             <div class="nav-wrap">
@@ -1170,6 +1329,7 @@
                     </div>
                 </a>
                 <ul class="nav-links">
+                    <li><a href="https://datadeshsolucoes-design.github.io/ebooks/" class="ebooks-link">E-books</a></li>
                     <li><a href="#sobre">Sobre</a></li>
                     <li><a href="#servicos">Serviços</a></li>
                     <li><a href="#projetos">Projetos</a></li>
@@ -1178,26 +1338,31 @@
                     <li><a href="#depoimentos">Depoimentos</a></li>
                 </ul>
                 <div class="nav-actions">
-                    <a class="nav-icon-link desktop-only" href="https://www.instagram.com/datadeshsolucoesdigitais/" target="_blank"><i class="fab fa-instagram"></i></a>
-                    <a class="btn btn-catalogo desktop-only" href="https://datadeshsolucoes-design.github.io/catalago-sem-precos-DataDesh/" target="_blank"><i class="fa-solid fa-book"></i> Catálogo de Serviços</a>
-                    <a class="btn btn-primary desktop-only btn-glow" href="https://wa.me/5531984987116" target="_blank"><i class="fab fa-whatsapp"></i> Fale comigo</a>
-                    <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+                    <button class="theme-toggle" id="themeToggle" aria-label="Alternar modo claro/escuro" title="Alternar tema">
+                        <i class="fa-solid fa-sun"></i>
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <a class="nav-icon-link desktop-only" href="https://www.instagram.com/datadeshsolucoesdigitais/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a class="btn btn-catalogo desktop-only" href="https://datadeshsolucoes-design.github.io/catalago-sem-precos-DataDesh/" target="_blank" rel="noopener"><i class="fa-solid fa-book"></i> Catálogo</a>
+                    <a class="btn btn-primary desktop-only btn-glow" href="https://wa.me/5531984987116" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Fale comigo</a>
+                    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
                 </div>
             </div>
             <div class="nav-mobile" id="mobileMenu">
+                <a href="https://datadeshsolucoes-design.github.io/ebooks/" style="border-color: var(--accent); color: var(--accent); font-weight: 700;"><i class="fa-solid fa-book-open"></i> E-books</a>
                 <a href="#sobre">Sobre</a>
                 <a href="#servicos">Serviços</a>
                 <a href="#projetos">Projetos</a>
                 <a href="#catalogos">Catálogos</a>
                 <a href="#clinicas">Clínicas</a>
                 <a href="#depoimentos">Depoimentos</a>
-                <a href="https://datadeshsolucoes-design.github.io/catalago-sem-precos-DataDesh/" target="_blank" style="border-color: var(--secondary); color: var(--secondary);"><i class="fa-solid fa-book"></i> Catálogo</a>
-                <a href="https://wa.me/5531984987116" target="_blank" style="border-color: var(--primary); color: var(--primary);">Falar no WhatsApp</a>
+                <a href="https://datadeshsolucoes-design.github.io/catalago-sem-precos-DataDesh/" target="_blank" rel="noopener" style="border-color: var(--secondary); color: var(--secondary);"><i class="fa-solid fa-book"></i> Catálogo de Serviços</a>
+                <a href="https://wa.me/5531984987116" target="_blank" rel="noopener" style="border-color: var(--primary); color: var(--primary);"><i class="fab fa-whatsapp"></i> Falar no WhatsApp</a>
             </div>
         </div>
     </header>
     
-    <!-- HERO -->
+    <!-- ===================== HERO ===================== -->
     <section class="hero" id="home">
         <div class="container">
             <div class="hero-grid">
@@ -1219,8 +1384,8 @@
                     </div>
 
                     <div class="hero-actions reveal">
-                        <a href="https://wa.me/5531984987116" class="btn btn-primary btn-glow" target="_blank"><i class="fab fa-whatsapp"></i> Quero minha solução</a>
-                        <a href="https://datadeshsolucoes-design.github.io/catalago-sem-precos-DataDesh/" class="btn btn-catalogo" target="_blank"><i class="fa-solid fa-book"></i> Ver Catálogo</a>
+                        <a href="https://wa.me/5531984987116" class="btn btn-primary btn-glow" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Quero minha solução</a>
+                        <a href="https://datadeshsolucoes-design.github.io/ebooks/" class="btn btn-ebooks"><i class="fa-solid fa-book-open"></i> Explorar E-books</a>
                         <a href="#projetos" class="btn btn-secondary"><i class="fa-regular fa-eye"></i> Ver projetos</a>
                     </div>
 
@@ -1247,7 +1412,7 @@
         </div>
     </section>
 
-    <!-- TRUST BAR -->
+    <!-- ===================== TRUST BAR ===================== -->
     <div class="trust-bar">
         <div class="container">
             <div class="trust-box reveal">
@@ -1271,7 +1436,7 @@
         </div>
     </div>
 
-    <!-- SOBRE -->
+    <!-- ===================== SOBRE ===================== -->
     <section class="section" id="sobre">
         <div class="container">
             <div class="about-grid">
@@ -1292,16 +1457,16 @@
                     </ul>
 
                     <div class="contact-pills">
-                        <a href="https://wa.me/5531984987116" class="pill" target="_blank"><i class="fab fa-whatsapp"></i> (31) 98498-7116</a>
+                        <a href="https://wa.me/5531984987116" class="pill" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> (31) 98498-7116</a>
                         <a href="mailto:datadshsolucoes@gmail.com" class="pill"><i class="fa-regular fa-envelope"></i> E-mail</a>
-                        <a href="https://www.instagram.com/datadeshsolucoesdigitais/" class="pill" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+                        <a href="https://www.instagram.com/datadeshsolucoesdigitais/" class="pill" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> Instagram</a>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- SERVIÇOS -->
+    <!-- ===================== SERVIÇOS ===================== -->
     <section class="section section-alt" id="servicos">
         <div class="container">
             <div class="section-header reveal">
@@ -1316,43 +1481,36 @@
                     <h3>Site Profissional</h3>
                     <p>Layout moderno e responsivo, com código e domínio entregues.</p>
                 </div>
-
                 <div class="service-card reveal-tilt">
                     <div class="service-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
                     <h3>Catálogo Digital</h3>
                     <p>Vitrine virtual com busca, categorias e integração com WhatsApp.</p>
                 </div>
-
                 <div class="service-card reveal-tilt">
                     <div class="service-icon"><i class="fa-solid fa-hospital-user"></i></div>
                     <h3>Página para Clínicas</h3>
                     <p>Apresentação profissional que transmite credibilidade e confiança.</p>
                 </div>
-
                 <div class="service-card reveal-tilt">
                     <div class="service-icon"><i class="fa-solid fa-chart-line"></i></div>
                     <h3>Dashboards</h3>
                     <p>Painéis com gráficos interativos sincronizados com seus dados.</p>
                 </div>
-
                 <div class="service-card reveal-tilt">
                     <div class="service-icon"><i class="fa-solid fa-file-alt"></i></div>
                     <h3>Portfólio & Currículo</h3>
                     <p>Páginas profissionais para apresentar seu trabalho e trajetória.</p>
                 </div>
-
                 <div class="service-card reveal-tilt">
                     <div class="service-icon"><i class="fa-solid fa-address-book"></i></div>
                     <h3>Organização de Contatos</h3>
                     <p>Páginas interativas para listar contatos e links de forma organizada.</p>
                 </div>
-
                 <div class="service-card reveal-tilt">
                     <div class="service-icon"><i class="fa-solid fa-table"></i></div>
                     <h3>Consolidados no Sheets</h3>
                     <p>Painéis e relatórios dinâmicos no Google Sheets para gestão.</p>
                 </div>
-
                 <div class="service-card reveal-tilt">
                     <div class="service-icon"><i class="fa-solid fa-link"></i></div>
                     <h3>Páginas de Links</h3>
@@ -1362,8 +1520,179 @@
         </div>
     </section>
 
-    <!-- PROJETOS ATUALIZADOS -->
-    <section class="section" id="projetos">
+    <!-- ===================== E-BOOKS EM DESTAQUE ===================== -->
+    <section class="section" id="ebooks-destaque">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-kicker"><i class="fa-solid fa-book-open"></i> Livraria Digital</div>
+                <h2 class="section-title">E-books em <span>destaque</span></h2>
+                <p class="section-subtitle">Conhecimento prático sobre TikTok Shop, IA, gestão, vendas e empreendedorismo — direto ao ponto.</p>
+            </div>
+
+            <div class="ebooks-featured-grid">
+                <!-- IA 2026 -->
+                <a href="https://datadeshsolucoes-design.github.io/ebooks/" class="ebook-feature-card reveal-tilt">
+                    <div class="ebook-feature-cover ef-cover-1">
+                        <span class="ef-cover-badge">⭐ DESTAQUE</span>
+                        <div class="ef-cover-top">
+                            <img src="https://raw.githubusercontent.com/datadeshsolucoes-design/Servicos-digitais/main/logo.jpeg" alt="DataDesh">
+                            <span>DataDesh</span>
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <div class="ef-cover-title">
+                            Como Ganhar Dinheiro com IA em 2026
+                            <small>Guia estratégico</small>
+                        </div>
+                    </div>
+                    <div class="ebook-feature-info">
+                        <span class="ebook-feature-cat"><i class="fa-solid fa-star"></i> Destaque</span>
+                        <h3>Como Ganhar Dinheiro com IA em 2026</h3>
+                        <p>O guia estratégico para transformar ferramentas de IA em serviços, produtos e negócios lucrativos.</p>
+                        <div class="ebook-feature-price">
+                            <span class="ef-price-old">R$ 39,90</span>
+                            <span class="ef-price-new">R$ 15,98</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- TikTok Monetização -->
+                <a href="https://datadeshsolucoes-design.github.io/ebooks/" class="ebook-feature-card reveal-tilt">
+                    <div class="ebook-feature-cover ef-cover-2">
+                        <div class="ef-cover-top">
+                            <img src="https://raw.githubusercontent.com/datadeshsolucoes-design/Servicos-digitais/main/logo.jpeg" alt="DataDesh">
+                            <span>DataDesh</span>
+                            <i class="fa-solid fa-sack-dollar"></i>
+                        </div>
+                        <div class="ef-cover-title">
+                            TikTok Monetização — E-book Completo
+                            <small>Guia completo</small>
+                        </div>
+                    </div>
+                    <div class="ebook-feature-info">
+                        <span class="ebook-feature-cat"><i class="fa-solid fa-tag"></i> TikTok Shop</span>
+                        <h3>TikTok Monetização — E-book Completo</h3>
+                        <p>O guia mais completo para transformar o TikTok em uma fonte real de renda — do zero à monetização.</p>
+                        <div class="ebook-feature-price">
+                            <span class="ef-price-old">R$ 49,90</span>
+                            <span class="ef-price-new">R$ 29,98</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Como Abrir Loja TikTok -->
+                <a href="https://datadeshsolucoes-design.github.io/ebooks/" class="ebook-feature-card reveal-tilt">
+                    <div class="ebook-feature-cover ef-cover-3">
+                        <div class="ef-cover-top">
+                            <img src="https://raw.githubusercontent.com/datadeshsolucoes-design/Servicos-digitais/main/logo.jpeg" alt="DataDesh">
+                            <span>DataDesh</span>
+                            <i class="fa-solid fa-store"></i>
+                        </div>
+                        <div class="ef-cover-title">
+                            Como Abrir sua Loja no TikTok Shop
+                            <small>Guia ilustrado</small>
+                        </div>
+                    </div>
+                    <div class="ebook-feature-info">
+                        <span class="ebook-feature-cat"><i class="fa-solid fa-tag"></i> TikTok Shop</span>
+                        <h3>Como Abrir sua Loja no TikTok Shop</h3>
+                        <p>Do cadastro de vendedor ao primeiro produto publicado. Guia ilustrado passo a passo.</p>
+                        <div class="ebook-feature-price">
+                            <span class="ef-price-old">R$ 29,90</span>
+                            <span class="ef-price-new">R$ 15,98</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Instagram que Vende -->
+                <a href="https://datadeshsolucoes-design.github.io/ebooks/" class="ebook-feature-card reveal-tilt">
+                    <div class="ebook-feature-cover ef-cover-4">
+                        <div class="ef-cover-top">
+                            <img src="https://raw.githubusercontent.com/datadeshsolucoes-design/Servicos-digitais/main/logo.jpeg" alt="DataDesh">
+                            <span>DataDesh</span>
+                            <i class="fa-brands fa-instagram"></i>
+                        </div>
+                        <div class="ef-cover-title">
+                            Instagram que Vende
+                            <small>Estratégia & Vendas</small>
+                        </div>
+                    </div>
+                    <div class="ebook-feature-info">
+                        <span class="ebook-feature-cat"><i class="fa-solid fa-tag"></i> Ferramentas</span>
+                        <h3>Instagram que Vende</h3>
+                        <p>Transforme seu perfil em uma vitrine que atrai, engaja e converte seguidores em clientes.</p>
+                        <div class="ebook-feature-price">
+                            <span class="ef-price-old">R$ 29,90</span>
+                            <span class="ef-price-new">R$ 15,98</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Combo TikTok -->
+                <a href="https://datadeshsolucoes-design.github.io/ebooks/" class="ebook-feature-card reveal-tilt">
+                    <div class="ebook-feature-cover ef-cover-5">
+                        <div class="ef-cover-top">
+                            <img src="https://raw.githubusercontent.com/datadeshsolucoes-design/Servicos-digitais/main/logo.jpeg" alt="DataDesh">
+                            <span>DataDesh</span>
+                            <i class="fa-solid fa-gift"></i>
+                        </div>
+                        <div class="ef-cover-title">
+                            Combo TikTok Shop Completo
+                            <small>5 e-books em 1</small>
+                        </div>
+                    </div>
+                    <div class="ebook-feature-info">
+                        <span class="ebook-feature-cat"><i class="fa-solid fa-gift"></i> Combo</span>
+                        <h3>Combo TikTok Shop Completo</h3>
+                        <p>Os 5 e-books de TikTok Shop juntos por um preço especial — economia real de R$ 19,92.</p>
+                        <div class="ebook-feature-price">
+                            <span class="ef-price-old">R$ 79,90</span>
+                            <span class="ef-price-new">R$ 59,98</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 50 Negócios -->
+                <a href="https://datadeshsolucoes-design.github.io/ebooks/" class="ebook-feature-card reveal-tilt">
+                    <div class="ebook-feature-cover ef-cover-6">
+                        <div class="ef-cover-top">
+                            <img src="https://raw.githubusercontent.com/datadeshsolucoes-design/Servicos-digitais/main/logo.jpeg" alt="DataDesh">
+                            <span>DataDesh</span>
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+                        <div class="ef-cover-title">
+                            50 Negócios com Pouco Dinheiro
+                            <small>50 ideias práticas</small>
+                        </div>
+                    </div>
+                    <div class="ebook-feature-info">
+                        <span class="ebook-feature-cat"><i class="fa-solid fa-rocket"></i> Comece Seu Negócio</span>
+                        <h3>50 Negócios para Começar com Pouco Dinheiro</h3>
+                        <p>50 ideias de negócios que exigem pouco investimento inicial — com análise de viabilidade.</p>
+                        <div class="ebook-feature-price">
+                            <span class="ef-price-old">R$ 29,90</span>
+                            <span class="ef-price-new">R$ 15,98</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="ebooks-cta reveal">
+                <h3>📚 São 16 e-books + 1 combo esperando por você</h3>
+                <p>Explore a livraria digital completa e encontre o material certo para o seu próximo passo.</p>
+                <div class="btn-group">
+                    <a href="https://datadeshsolucoes-design.github.io/ebooks/" class="btn btn-ebooks btn-glow">
+                        <i class="fa-solid fa-book-open"></i> Ver todos os e-books
+                    </a>
+                    <a href="https://wa.me/5531984987116?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20os%20e-books%20da%20DataDesh." class="btn btn-secondary" target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i> Tirar dúvidas
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== PROJETOS ===================== -->
+    <section class="section section-alt" id="projetos">
         <div class="container">
             <div class="section-header reveal">
                 <div class="section-kicker"><i class="fa-solid fa-diagram-project"></i> Portfólio</div>
@@ -1372,7 +1701,6 @@
             </div>
 
             <div class="projects-grid">
-                <!-- Site Simples (Clínica) -->
                 <div class="project-card reveal-tilt">
                     <div class="project-media">
                         <img src="https://raw.githubusercontent.com/datadeshsolucoes-design/Servicos-digitais/main/site%20modernos.png" alt="Site Simples para Clínica">
@@ -1380,7 +1708,7 @@
                     <div class="project-content">
                         <h3>Site Simples para Clínica</h3>
                         <p>Site institucional elegante com agendamento direto via WhatsApp.</p>
-                        <a href="https://anadesenvolvedora.github.io/prototipositeclinica/#contato" target="_blank" class="project-link">Ver projeto <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="https://anadesenvolvedora.github.io/prototipositeclinica/#contato" target="_blank" rel="noopener" class="project-link">Ver projeto <i class="fa-solid fa-arrow-right"></i></a>
                         <div class="project-tags">
                             <span>HTML/CSS</span>
                             <span>Clínica</span>
@@ -1388,71 +1716,66 @@
                     </div>
                 </div>
 
-                <!-- Cardápio Virtual -->
-<div class="project-card reveal-tilt">
-    <div class="project-media">
-        <img src="https://raw.githubusercontent.com/datadeshsolucoes-design/Servicos-digitais/main/pizzaria.png" alt="Cardápio Virtual Inteligente">
-    </div>
-    <div class="project-content">
-        <h3>Cardápio Virtual Inteligente</h3>
-        <p>Cardápio interativo com carrinho e pedido automático via WhatsApp.</p>
-        <a href="https://anadesenvolvedora.github.io/Bellas-Pizzaria/#home" target="_blank" class="project-link">Ver projeto <i class="fa-solid fa-arrow-right"></i></a>
-        <div class="project-tags">
-            <span>JavaScript</span>
-            <span>Cardápio</span>
-        </div>
-    </div>
-</div>
+                <div class="project-card reveal-tilt">
+                    <div class="project-media">
+                        <img src="https://raw.githubusercontent.com/datadeshsolucoes-design/Servicos-digitais/main/pizzaria.png" alt="Cardápio Virtual Inteligente">
+                    </div>
+                    <div class="project-content">
+                        <h3>Cardápio Virtual Inteligente</h3>
+                        <p>Cardápio interativo com carrinho e pedido automático via WhatsApp.</p>
+                        <a href="https://anadesenvolvedora.github.io/Bellas-Pizzaria/#home" target="_blank" rel="noopener" class="project-link">Ver projeto <i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="project-tags">
+                            <span>JavaScript</span>
+                            <span>Cardápio</span>
+                        </div>
+                    </div>
+                </div>
 
-<!-- Convite Digital -->
-<div class="project-card reveal-tilt">
-    <div class="project-media">
-        <img src="https://raw.githubusercontent.com/datadeshsolucoes-design/Servicos-digitais/main/convite.png" alt="Convite Especial para Eventos">
-    </div>
-    <div class="project-content">
-        <h3>Convite Especial para Eventos</h3>
-        <p>Convite digital com contagem regressiva e confirmação de presença.</p>
-        <a href="https://anadesenvolvedora.github.io/Convite-Digital/#detalhes" target="_blank" class="project-link">Ver projeto <i class="fa-solid fa-arrow-right"></i></a>
-        <div class="project-tags">
-            <span>Evento</span>
-            <span>Interativo</span>
-        </div>
-    </div>
-</div>
+                <div class="project-card reveal-tilt">
+                    <div class="project-media">
+                        <img src="https://raw.githubusercontent.com/datadeshsolucoes-design/Servicos-digitais/main/convite.png" alt="Convite Especial para Eventos">
+                    </div>
+                    <div class="project-content">
+                        <h3>Convite Especial para Eventos</h3>
+                        <p>Convite digital com contagem regressiva e confirmação de presença.</p>
+                        <a href="https://anadesenvolvedora.github.io/Convite-Digital/#detalhes" target="_blank" rel="noopener" class="project-link">Ver projeto <i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="project-tags">
+                            <span>Evento</span>
+                            <span>Interativo</span>
+                        </div>
+                    </div>
+                </div>
 
-<!-- Lista Churrasco -->
-<div class="project-card reveal-tilt">
-    <div class="project-media">
-        <img src="https://raw.githubusercontent.com/datadeshsolucoes-design/Servicos-digitais/main/lista%20para%20churrasco.png" alt="Lista Churrasco da Família">
-    </div>
-    <div class="project-content">
-        <h3>Lista Churrasco da Família</h3>
-        <p>Organizador colaborativo onde cada um escolhe o que trazer.</p>
-        <a href="https://anadesenvolvedora.github.io/Organizador-de-Festas-e-Eventos/#confirmar" target="_blank" class="project-link">Ver projeto <i class="fa-solid fa-arrow-right"></i></a>
-        <div class="project-tags">
-            <span>Colaborativo</span>
-            <span>Lista</span>
-        </div>
-    </div>
-</div>
+                <div class="project-card reveal-tilt">
+                    <div class="project-media">
+                        <img src="https://raw.githubusercontent.com/datadeshsolucoes-design/Servicos-digitais/main/lista%20para%20churrasco.png" alt="Lista Churrasco da Família">
+                    </div>
+                    <div class="project-content">
+                        <h3>Lista Churrasco da Família</h3>
+                        <p>Organizador colaborativo onde cada um escolhe o que trazer.</p>
+                        <a href="https://anadesenvolvedora.github.io/Organizador-de-Festas-e-Eventos/#confirmar" target="_blank" rel="noopener" class="project-link">Ver projeto <i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="project-tags">
+                            <span>Colaborativo</span>
+                            <span>Lista</span>
+                        </div>
+                    </div>
+                </div>
 
-<!-- Lista de Presentes -->
-<div class="project-card reveal-tilt">
-    <div class="project-media">
-        <img src="https://raw.githubusercontent.com/datadeshsolucoes-design/Servicos-digitais/main/lista%20de%20presentes.png" alt="Lista de Presentes Virtual">
-    </div>
-    <div class="project-content">
-        <h3>Lista de Presentes Virtual</h3>
-        <p>Lista inteligente com cotas coletivas — ninguém dá presente repetido.</p>
-        <a href="https://anadesenvolvedora.github.io/Lista-de-Presentes/#contato" target="_blank" class="project-link">Ver projeto <i class="fa-solid fa-arrow-right"></i></a>
-        <div class="project-tags">
-            <span>Lista</span>
-            <span>Interativo</span>
-        </div>
-    </div>
-</div>
+                <div class="project-card reveal-tilt">
+                    <div class="project-media">
+                        <img src="https://raw.githubusercontent.com/datadeshsolucoes-design/Servicos-digitais/main/lista%20de%20presentes.png" alt="Lista de Presentes Virtual">
+                    </div>
+                    <div class="project-content">
+                        <h3>Lista de Presentes Virtual</h3>
+                        <p>Lista inteligente com cotas coletivas — ninguém dá presente repetido.</p>
+                        <a href="https://anadesenvolvedora.github.io/Lista-de-Presentes/#contato" target="_blank" rel="noopener" class="project-link">Ver projeto <i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="project-tags">
+                            <span>Lista</span>
+                            <span>Interativo</span>
+                        </div>
+                    </div>
+                </div>
 
-                <!-- Organização de Links -->
                 <div class="project-card reveal-tilt">
                     <div class="project-media">
                         <img src="https://raw.githubusercontent.com/datadeshsolucoes-design/Servicos-digitais/main/pagina%20de%20links.png" alt="Organização de Links">
@@ -1460,7 +1783,7 @@
                     <div class="project-content">
                         <h3>Organização de Links</h3>
                         <p>Central de ferramentas e links essenciais, tudo organizado em um só lugar.</p>
-                        <a href="https://anadesenvolvedora.github.io/controledeferramentassaude/" target="_blank" class="project-link">Ver projeto <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="https://anadesenvolvedora.github.io/controledeferramentassaude/" target="_blank" rel="noopener" class="project-link">Ver projeto <i class="fa-solid fa-arrow-right"></i></a>
                         <div class="project-tags">
                             <span>HTML/CSS</span>
                             <span>Links</span>
@@ -1468,7 +1791,6 @@
                     </div>
                 </div>
 
-                <!-- Painel IBGE -->
                 <div class="project-card reveal-tilt">
                     <div class="project-media">
                         <img src="https://raw.githubusercontent.com/datadeshsolucoes-design/Servicos-digitais/main/painelibge.png" alt="Painel IBGE - Censo Distrito Eldorado">
@@ -1476,7 +1798,7 @@
                     <div class="project-content">
                         <h3>Painel IBGE - Censo</h3>
                         <p>Visualização interativa dos dados do censo do Distrito Eldorado.</p>
-                        <a href="https://anadesenvolvedora.github.io/painelcensoibgedistritoeldorado/" target="_blank" class="project-link">Ver projeto <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="https://anadesenvolvedora.github.io/painelcensoibgedistritoeldorado/" target="_blank" rel="noopener" class="project-link">Ver projeto <i class="fa-solid fa-arrow-right"></i></a>
                         <div class="project-tags">
                             <span>D3.js</span>
                             <span>IBGE</span>
@@ -1484,7 +1806,6 @@
                     </div>
                 </div>
 
-                <!-- Painel Executivo OCI -->
                 <div class="project-card reveal-tilt">
                     <div class="project-media">
                         <img src="https://raw.githubusercontent.com/datadeshsolucoes-design/Servicos-digitais/main/deshbord.png" alt="Painel Executivo OCI">
@@ -1492,7 +1813,7 @@
                     <div class="project-content">
                         <h3>Painel Executivo OCI</h3>
                         <p>Painel consolidado com visão executiva dos indicadores OCI.</p>
-                        <a href="https://anadesenvolvedora.github.io/ociconsolidado/" target="_blank" class="project-link">Ver projeto <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="https://anadesenvolvedora.github.io/ociconsolidado/" target="_blank" rel="noopener" class="project-link">Ver projeto <i class="fa-solid fa-arrow-right"></i></a>
                         <div class="project-tags">
                             <span>Chart.js</span>
                             <span>Dashboard</span>
@@ -1500,7 +1821,6 @@
                     </div>
                 </div>
 
-                <!-- Lista Telefônica -->
                 <div class="project-card reveal-tilt">
                     <div class="project-media">
                         <img src="https://raw.githubusercontent.com/datadeshsolucoes-design/Servicos-digitais/main/organiza%C3%A7%C3%A3o%20de%20contatos%20telefonicos.png" alt="Lista Telefônica Virtual">
@@ -1508,7 +1828,7 @@
                     <div class="project-content">
                         <h3>Lista Telefônica Virtual</h3>
                         <p>Agenda telefônica completa da rede de saúde, com busca rápida.</p>
-                        <a href="https://anadesenvolvedora.github.io/saudecontatosubs/" target="_blank" class="project-link">Ver projeto <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="https://anadesenvolvedora.github.io/saudecontatosubs/" target="_blank" rel="noopener" class="project-link">Ver projeto <i class="fa-solid fa-arrow-right"></i></a>
                         <div class="project-tags">
                             <span>Contatos</span>
                             <span>Busca</span>
@@ -1516,7 +1836,6 @@
                     </div>
                 </div>
 
-                <!-- Resumo de Documentos -->
                 <div class="project-card reveal-tilt">
                     <div class="project-media">
                         <img src="https://raw.githubusercontent.com/datadeshsolucoes-design/Servicos-digitais/main/resumo%20dos%20fluxos.png" alt="Resumo de Documentos - Regulação">
@@ -1524,7 +1843,7 @@
                     <div class="project-content">
                         <h3>Resumo de Documentos</h3>
                         <p>Página com fluxo da regulação em saúde — toda a informação centralizada.</p>
-                        <a href="https://anadesenvolvedora.github.io/saudepaginafluxodaregula-o/" target="_blank" class="project-link">Ver projeto <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="https://anadesenvolvedora.github.io/saudepaginafluxodaregula-o/" target="_blank" rel="noopener" class="project-link">Ver projeto <i class="fa-solid fa-arrow-right"></i></a>
                         <div class="project-tags">
                             <span>Documentos</span>
                             <span>Dashboard</span>
@@ -1532,7 +1851,6 @@
                     </div>
                 </div>
 
-                <!-- Portfólio Virtual -->
                 <div class="project-card reveal-tilt">
                     <div class="project-media">
                         <img src="https://raw.githubusercontent.com/datadeshsolucoes-design/Servicos-digitais/main/portifolio.png" alt="Portfólio Virtual">
@@ -1540,7 +1858,7 @@
                     <div class="project-content">
                         <h3>Portfólio Virtual</h3>
                         <p>Vitrine completa com todos os serviços da DataDesh Soluções Digitais.</p>
-                        <a href="https://portifolio.datadeshsolucoes.workers.dev/" target="_blank" class="project-link">Ver projeto <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="https://portifolio.datadeshsolucoes.workers.dev/" target="_blank" rel="noopener" class="project-link">Ver projeto <i class="fa-solid fa-arrow-right"></i></a>
                         <div class="project-tags">
                             <span>Portfólio</span>
                             <span>HTML/CSS</span>
@@ -1548,7 +1866,6 @@
                     </div>
                 </div>
 
-                <!-- Currículo Virtual -->
                 <div class="project-card reveal-tilt">
                     <div class="project-media">
                         <img src="https://raw.githubusercontent.com/datadeshsolucoes-design/Servicos-digitais/main/curriculo.png" alt="Currículo Virtual">
@@ -1556,7 +1873,7 @@
                     <div class="project-content">
                         <h3>Currículo Virtual</h3>
                         <p>Currículo digital moderno e interativo da Ana Desenvolvedora.</p>
-                        <a href="https://curriculo.datadeshsolucoes.workers.dev/" target="_blank" class="project-link">Ver projeto <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="https://curriculo.datadeshsolucoes.workers.dev/" target="_blank" rel="noopener" class="project-link">Ver projeto <i class="fa-solid fa-arrow-right"></i></a>
                         <div class="project-tags">
                             <span>Currículo</span>
                             <span>Interativo</span>
@@ -1564,7 +1881,6 @@
                     </div>
                 </div>
 
-                <!-- Ferramenta OCI (Sistema) -->
                 <div class="project-card reveal-tilt">
                     <div class="project-media">
                         <img src="https://raw.githubusercontent.com/datadeshsolucoes-design/Servicos-digitais/main/deshbord.png" alt="Ferramenta Inteligente de Análise">
@@ -1572,7 +1888,7 @@
                     <div class="project-content">
                         <h3>Ferramenta Inteligente de Análise</h3>
                         <p>Sistema completo com login, senha, dashboards e lógica personalizada.</p>
-                        <a href="https://anadesenvolvedora.github.io/Ferramenta-OCI/" target="_blank" class="project-link">Ver projeto <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="https://anadesenvolvedora.github.io/Ferramenta-OCI/" target="_blank" rel="noopener" class="project-link">Ver projeto <i class="fa-solid fa-arrow-right"></i></a>
                         <div class="project-tags">
                             <span>Login</span>
                             <span>Sistema</span>
@@ -1580,7 +1896,6 @@
                     </div>
                 </div>
 
-                <!-- Painel Automatizado em Planilhas -->
                 <div class="project-card reveal-tilt">
                     <div class="project-media">
                         <img src="https://raw.githubusercontent.com/datadeshsolucoes-design/Servicos-digitais/main/Googleshetes.png" alt="Painel Automatizado em Planilhas">
@@ -1588,7 +1903,7 @@
                     <div class="project-content">
                         <h3>Painel Automatizado em Planilhas</h3>
                         <p>Automação completa no Google Sheets com fórmulas, scripts e dashboards.</p>
-                        <a href="https://docs.google.com/spreadsheets/d/12LOIIdR6bSkS1vV2o6984K1UvUsMGrHIg6z0xcSCpAs/edit?gid=1423732641#gid=1423732641" target="_blank" class="project-link">Ver projeto <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="https://docs.google.com/spreadsheets/d/12LOIIdR6bSkS1vV2o6984K1UvUsMGrHIg6z0xcSCpAs/edit?gid=1423732641#gid=1423732641" target="_blank" rel="noopener" class="project-link">Ver projeto <i class="fa-solid fa-arrow-right"></i></a>
                         <div class="project-tags">
                             <span>Google Sheets</span>
                             <span>Automação</span>
@@ -1599,8 +1914,8 @@
         </div>
     </section>
 
-    <!-- CATÁLOGO -->
-    <section class="section section-alt" id="catalogos">
+    <!-- ===================== CATÁLOGO ===================== -->
+    <section class="section" id="catalogos">
         <div class="container">
             <div class="section-header reveal">
                 <div class="section-kicker"><i class="fa-solid fa-store"></i> Catálogo Digital</div>
@@ -1624,8 +1939,8 @@
                     <h3>Catálogo Virtual</h3>
                     <p>Até 50 produtos • Busca por nome • WhatsApp integrado</p>
                     <div style="display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap;">
-                        <a href="https://wa.me/5531984987116?text=Quero%20um%20cat%C3%A1logo%20digital!" class="btn btn-primary" target="_blank">Quero meu catálogo</a>
-                        <a href="https://datadeshsolucoes-design.github.io/catalago-sem-precos-DataDesh/" class="btn btn-secondary" target="_blank">Ver demo</a>
+                        <a href="https://wa.me/5531984987116?text=Quero%20um%20cat%C3%A1logo%20digital!" class="btn btn-primary" target="_blank" rel="noopener">Quero meu catálogo</a>
+                        <a href="https://datadeshsolucoes-design.github.io/catalago-sem-precos-DataDesh/" class="btn btn-secondary" target="_blank" rel="noopener">Ver demo</a>
                     </div>
                 </div>
             </div>
@@ -1638,10 +1953,10 @@
                     <h3>Conheça meu <span style="color: var(--primary);">catálogo de soluções</span></h3>
                     <p>Mais de 112 soluções digitais disponíveis — sites, catálogos, dashboards, automações e micro-sistemas para pequenos negócios.</p>
                     <div class="btn-group">
-                        <a href="https://datadeshsolucoes-design.github.io/catalago-com-precos-DataDesh/" class="btn btn-catalogo" target="_blank">
+                        <a href="https://datadeshsolucoes-design.github.io/catalago-com-precos-DataDesh/" class="btn btn-catalogo" target="_blank" rel="noopener">
                             <i class="fa-solid fa-book"></i> Ver Catálogo Completo
                         </a>
-                        <a href="https://wa.me/5531984987116?text=Quero%20saber%20mais%20sobre%20o%20cat%C3%A1logo%20de%20solu%C3%A7%C3%B5es!" class="btn btn-primary" target="_blank">
+                        <a href="https://wa.me/5531984987116?text=Quero%20saber%20mais%20sobre%20o%20cat%C3%A1logo%20de%20solu%C3%A7%C3%B5es!" class="btn btn-primary" target="_blank" rel="noopener">
                             <i class="fab fa-whatsapp"></i> Quero uma solução
                         </a>
                     </div>
@@ -1650,8 +1965,8 @@
         </div>
     </section>
 
-    <!-- CLÍNICAS -->
-    <section class="section" id="clinicas">
+    <!-- ===================== CLÍNICAS ===================== -->
+    <section class="section section-alt" id="clinicas">
         <div class="container">
             <div class="clinic-wrap reveal-tilt">
                 <div class="clinic-visual">
@@ -1661,7 +1976,7 @@
                     <h3>Página profissional para <span>clínicas e consultórios</span></h3>
                     <p>Estrutura completa para apresentar serviços, diferenciais, equipe e contato. Visual moderno que transmite credibilidade ao paciente.</p>
                     <div style="margin-top: 16px;">
-                        <a href="https://anadesenvolvedora.github.io/prototipositeclinica/#depoimentos" target="_blank" class="btn btn-secondary" style="display: inline-flex;">
+                        <a href="https://anadesenvolvedora.github.io/prototipositeclinica/#depoimentos" target="_blank" rel="noopener" class="btn btn-secondary" style="display: inline-flex;">
                             <i class="fa-regular fa-eye"></i> Ver exemplo
                         </a>
                     </div>
@@ -1670,16 +1985,16 @@
                     <h3>Solução completa</h3>
                     <p>Apresentação profissional com layout exclusivo</p>
                     <div class="btn-group">
-                        <a href="https://wa.me/5531984987116?text=Quero%20uma%20p%C3%A1gina%20para%20minha%20cl%C3%ADnica!" class="btn btn-primary" target="_blank"><i class="fab fa-whatsapp"></i> Quero a minha</a>
-                        <a href="https://datadeshsolucoes-design.github.io/prototipopaginaclinicas/" class="btn btn-secondary" target="_blank">Ver exemplos</a>
+                        <a href="https://wa.me/5531984987116?text=Quero%20uma%20p%C3%A1gina%20para%20minha%20cl%C3%ADnica!" class="btn btn-primary" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Quero a minha</a>
+                        <a href="https://datadeshsolucoes-design.github.io/prototipopaginaclinicas/" class="btn btn-secondary" target="_blank" rel="noopener">Ver exemplos</a>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- DEPOIMENTOS -->
-    <section class="section section-alt" id="depoimentos">
+    <!-- ===================== DEPOIMENTOS ===================== -->
+    <section class="section" id="depoimentos">
         <div class="container">
             <div class="section-header reveal">
                 <div class="section-kicker"><i class="fa-regular fa-message"></i> Feedbacks</div>
@@ -1711,20 +2026,20 @@
         </div>
     </section>
 
-    <!-- CTA -->
+    <!-- ===================== CTA ===================== -->
     <section class="cta">
         <div class="container">
             <h2>Pronto para dar um <span>upgrade digital</span> no seu negócio?</h2>
             <p>Vamos conversar sobre como posso ajudar sua empresa a ter uma presença digital profissional.</p>
             <div class="btn-group">
-                <a href="https://wa.me/5531984987116" class="btn btn-primary btn-glow" target="_blank"><i class="fab fa-whatsapp"></i> Falar com Ana</a>
-                <a href="https://datadeshsolucoes-design.github.io/catalago-sem-precos-DataDesh/" class="btn btn-catalogo" target="_blank"><i class="fa-solid fa-book"></i> Ver Catálogo</a>
+                <a href="https://wa.me/5531984987116" class="btn btn-primary btn-glow" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Falar com Ana</a>
+                <a href="https://datadeshsolucoes-design.github.io/ebooks/" class="btn btn-ebooks"><i class="fa-solid fa-book-open"></i> Ver E-books</a>
                 <a href="#projetos" class="btn btn-secondary"><i class="fa-regular fa-eye"></i> Ver projetos</a>
             </div>
         </div>
     </section>
 
-    <!-- FOOTER -->
+    <!-- ===================== FOOTER ===================== -->
     <footer class="footer">
         <div class="container">
             <div class="footer-top">
@@ -1737,42 +2052,41 @@
                 </div>
                 <div class="footer-links">
                     <h4>Links rápidos</h4>
+                    <a href="https://datadeshsolucoes-design.github.io/ebooks/">E-books</a>
                     <a href="#sobre">Sobre</a>
                     <a href="#servicos">Serviços</a>
                     <a href="#projetos">Projetos</a>
                     <a href="#catalogos">Catálogos</a>
                     <a href="#clinicas">Clínicas</a>
-                    <a href="https://datadeshsolucoes-design.github.io/catalago-sem-precos-DataDesh/" target="_blank">Catálogo Completo</a>
+                    <a href="https://datadeshsolucoes-design.github.io/catalago-sem-precos-DataDesh/" target="_blank" rel="noopener">Catálogo Completo</a>
                 </div>
                 <div class="footer-contact">
                     <h4>Contato</h4>
-                    <a href="https://wa.me/5531984987116" target="_blank"><i class="fab fa-whatsapp"></i> (31) 98498-7116</a>
+                    <a href="https://wa.me/5531984987116" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> (31) 98498-7116</a>
                     <a href="mailto:datadshsolucoes@gmail.com"><i class="fa-regular fa-envelope"></i> datadshsolucoes@gmail.com</a>
-                    <a href="https://www.instagram.com/datadeshsolucoesdigitais/" target="_blank"><i class="fab fa-instagram"></i> @datadeshsolucoesdigitais</a>
+                    <a href="https://www.instagram.com/datadeshsolucoesdigitais/" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> @datadeshsolucoesdigitais</a>
                 </div>
             </div>
 
             <div class="footer-bottom">
                 <div class="footer-social">
-                    <a href="https://www.instagram.com/datadeshsolucoesdigitais/" target="_blank"><i class="fab fa-instagram"></i></a>
-                    <a href="https://wa.me/5531984987116" target="_blank"><i class="fab fa-whatsapp"></i></a>
-                    <a href="mailto:datadshsolucoes@gmail.com"><i class="fa-regular fa-envelope"></i></a>
+                    <a href="https://www.instagram.com/datadeshsolucoesdigitais/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/5531984987116" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="mailto:datadshsolucoes@gmail.com" aria-label="E-mail"><i class="fa-regular fa-envelope"></i></a>
                 </div>
                 <p>© 2026 DataDesh Soluções - Ana | CNPJ: 66.884.261/0001-20 | Todos os direitos reservados</p>
             </div>
         </div>
     </footer>
 
-    <!-- WHATSAPP FLOAT -->
-    <a href="https://wa.me/5531984987116" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <!-- ===================== FLOATS ===================== -->
+    <a href="https://wa.me/5531984987116" class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    <button class="form-float" id="openFormBtn" aria-label="Abrir formulário"><i class="fa-regular fa-message"></i></button>
 
-    <!-- FORM FLOAT -->
-    <button class="form-float" id="openFormBtn"><i class="fa-regular fa-message"></i></button>
-
-    <!-- FORM MODAL -->
+    <!-- ===================== FORM MODAL ===================== -->
     <div class="modal-form" id="formModal">
         <div class="modal-form-content">
-            <button class="close-modal" id="closeModalBtn">&times;</button>
+            <button class="close-modal" id="closeModalBtn" aria-label="Fechar">&times;</button>
             <h2><i class="fa-regular fa-file-lines"></i> Fale comigo</h2>
             <p>Preencha os campos e receba um retorno rápido!</p>
 
@@ -1781,12 +2095,10 @@
                     <label>Seu nome completo *</label>
                     <input type="text" id="nomeCliente" required placeholder="Ex: Maria Silva">
                 </div>
-
                 <div class="form-group">
                     <label>Telefone com DDD *</label>
                     <input type="tel" id="telefoneCliente" required placeholder="(31) 99999-9999">
                 </div>
-
                 <div class="form-group">
                     <label>Tipo de serviço *</label>
                     <select id="tipoServico" required>
@@ -1798,28 +2110,53 @@
                         <option value="Portfólio ou currículo">📄 Portfólio ou currículo</option>
                         <option value="Página de contatos ou links">📇 Página de contatos/links</option>
                         <option value="Painel no Google Sheets">📊 Painel no Google Sheets</option>
+                        <option value="E-books">📚 E-books</option>
                         <option value="Suporte técnico">🔧 Suporte técnico</option>
                         <option value="Outro">✨ Outro</option>
                     </select>
                 </div>
-
                 <div class="form-group">
                     <label>Mensagem</label>
                     <textarea id="mensagemCliente" placeholder="Descreva o que você precisa..."></textarea>
                 </div>
-
                 <button type="submit" class="btn-submit"><i class="fab fa-whatsapp"></i> Enviar mensagem</button>
             </form>
         </div>
     </div>
 
-    <!-- SCRIPTS -->
+    <!-- ===================== SCRIPTS ===================== -->
     <script>
+        // ============================================================
+        // THEME TOGGLE (Dark / Light Mode)
+        // ============================================================
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlEl = document.documentElement;
+
+        function updateParticleColors() {
+            const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+            particleColors = isDark
+                ? ['45, 212, 191', '167, 139, 250', '251, 191, 36', '56, 189, 248', '244, 114, 182']
+                : ['15, 118, 110', '124, 58, 237', '245, 158, 11', '14, 165, 233', '236, 72, 153'];
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const current = htmlEl.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            htmlEl.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            updateParticleColors();
+        });
+
+        // ============================================================
         // PARTICLES
+        // ============================================================
         const canvas = document.getElementById('particles-canvas');
         const ctx = canvas.getContext('2d');
         let particles = [];
         let mouse = { x: null, y: null };
+        let particleColors = ['15, 118, 110', '124, 58, 237', '245, 158, 11', '14, 165, 233', '236, 72, 153'];
+
+        updateParticleColors();
 
         function resizeCanvas() {
             canvas.width = window.innerWidth;
@@ -1839,33 +2176,17 @@
                 this.baseSize = this.size;
                 this.speedX = (Math.random() - 0.5) * 0.6;
                 this.speedY = (Math.random() - 0.5) * 0.6;
-                const colors = ['15, 118, 110', '124, 58, 237', '245, 158, 11', '14, 165, 233', '236, 72, 153'];
-                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.color = particleColors[Math.floor(Math.random() * particleColors.length)];
                 this.opacity = Math.random() * 0.3 + 0.15;
                 this.pulseSpeed = Math.random() * 0.02 + 0.01;
                 this.pulseOffset = Math.random() * Math.PI * 2;
-                this.angle = Math.random() * Math.PI * 2;
-                this.orbitSpeed = (Math.random() - 0.5) * 0.02;
-                this.orbitRadius = Math.random() * 80 + 20;
-                this.orbitCenterX = this.x;
-                this.orbitCenterY = this.y;
-                this.hasOrbit = Math.random() > 0.6;
             }
-
             update() {
-                if (this.hasOrbit) {
-                    this.angle += this.orbitSpeed;
-                    this.x = this.orbitCenterX + Math.cos(this.angle) * this.orbitRadius;
-                    this.y = this.orbitCenterY + Math.sin(this.angle) * this.orbitRadius;
-                } else {
-                    this.x += this.speedX;
-                    this.y += this.speedY;
-                    if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
-                    if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
-                }
-
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
                 this.size = this.baseSize + Math.sin(Date.now() * this.pulseSpeed + this.pulseOffset) * 0.8;
-
                 if (mouse.x !== null) {
                     const dx = mouse.x - this.x;
                     const dy = mouse.y - this.y;
@@ -1875,34 +2196,27 @@
                         this.size = this.baseSize + force * 3;
                         this.opacity = Math.min(0.5, this.opacity + force * 0.2);
                     } else {
-                        this.size = this.baseSize + Math.sin(Date.now() * this.pulseSpeed + this.pulseOffset) * 0.8;
                         this.opacity = Math.max(0.1, this.opacity - 0.001);
                     }
                 }
             }
-
             draw() {
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
                 ctx.fillStyle = `rgba(${this.color}, ${this.opacity})`;
                 ctx.fill();
-
-                if (this.size > 3) {
-                    ctx.beginPath();
-                    ctx.arc(this.x - this.size * 0.2, this.y - this.size * 0.2, this.size * 0.3, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity * 0.3})`;
-                    ctx.fill();
-                }
             }
         }
 
-        function initParticles(count = 70) {
+        function initParticles(count = 60) {
             particles = [];
             for (let i = 0; i < count; i++) particles.push(new Particle());
         }
         initParticles();
 
         function connectParticles() {
+            const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+            const lineColor = isDark ? '45, 212, 191' : '15, 118, 110';
             for (let i = 0; i < particles.length; i++) {
                 for (let j = i + 1; j < particles.length; j++) {
                     const dx = particles[i].x - particles[j].x;
@@ -1911,7 +2225,7 @@
                     if (dist < 150) {
                         const opacity = 0.06 * (1 - dist / 150);
                         ctx.beginPath();
-                        ctx.strokeStyle = `rgba(15, 118, 110, ${opacity})`;
+                        ctx.strokeStyle = `rgba(${lineColor}, ${opacity})`;
                         ctx.lineWidth = 0.8;
                         ctx.moveTo(particles[i].x, particles[i].y);
                         ctx.lineTo(particles[j].x, particles[j].y);
@@ -1929,71 +2243,71 @@
         }
         animateParticles();
 
+        // ============================================================
         // REVEAL ON SCROLL
+        // ============================================================
         const reveals = document.querySelectorAll('.reveal, .reveal-tilt');
-
         function checkReveals() {
             reveals.forEach(el => {
                 const rect = el.getBoundingClientRect();
                 if (rect.top < window.innerHeight - 80) el.classList.add('active');
             });
         }
-
         window.addEventListener('scroll', checkReveals);
         window.addEventListener('load', checkReveals);
 
+        // ============================================================
         // NAVBAR SCROLL
+        // ============================================================
         const navbar = document.getElementById('navbar');
         window.addEventListener('scroll', () => {
             if (window.scrollY > 60) navbar.classList.add('scrolled');
             else navbar.classList.remove('scrolled');
         });
 
+        // ============================================================
         // MENU MOBILE
+        // ============================================================
         const menuToggle = document.getElementById('menuToggle');
         const mobileMenu = document.getElementById('mobileMenu');
-
         menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('active'));
         mobileMenu.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => mobileMenu.classList.remove('active'));
         });
 
+        // ============================================================
         // FORM MODAL
+        // ============================================================
         const openFormBtn = document.getElementById('openFormBtn');
         const formModal = document.getElementById('formModal');
         const closeModalBtn = document.getElementById('closeModalBtn');
-
         openFormBtn.addEventListener('click', () => formModal.classList.add('active'));
         closeModalBtn.addEventListener('click', () => formModal.classList.remove('active'));
         formModal.addEventListener('click', (e) => { if (e.target === formModal) formModal.classList.remove('active'); });
 
+        // ============================================================
         // FORM ENVIO VIA WHATSAPP
+        // ============================================================
         const leadForm = document.getElementById('leadForm');
         const NUMERO_WPP = "5531984987116";
-
         leadForm.addEventListener('submit', (e) => {
             e.preventDefault();
-
             const nome = document.getElementById('nomeCliente').value.trim();
             const telefone = document.getElementById('telefoneCliente').value.trim();
             const servico = document.getElementById('tipoServico').value;
             const mensagem = document.getElementById('mensagemCliente').value.trim();
-
             if (!nome || !telefone || !servico) {
                 alert('⚠️ Por favor, preencha nome, telefone e tipo de serviço!');
                 return;
             }
-
             let textoWhats = `📋 *NOVO CONTATO - DATADESH* 📋%0A%0A` +
                 `👤 *Nome:* ${nome}%0A` +
                 `📞 *Telefone:* ${telefone}%0A` +
                 `🎯 *Serviço:* ${servico}%0A` +
                 `💬 *Mensagem:* ${mensagem || "Cliente não deixou mensagem adicional"}%0A%0A` +
                 `✅ *Origem:* Formulário do site DataDesh Soluções`;
-
             const urlWhats = `https://wa.me/${NUMERO_WPP}?text=${textoWhats}`;
             window.open(urlWhats, "_blank");
-
             formModal.classList.remove('active');
             leadForm.reset();
         });
